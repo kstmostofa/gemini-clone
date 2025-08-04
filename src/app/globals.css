@@ -1,26 +1,343 @@
 @import "tailwindcss";
 
+/* Prevent flash of unstyled content */
+html {
+  transition: none !important;
+}
+
+html.dark {
+  transition: none !important;
+}
+
+/* Re-enable transitions after initial load */
+html.loaded {
+  transition: background-color 0.3s ease, color 0.3s ease !important;
+}
+
+html.loaded * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Hide scrollbars for textarea */
+.scrollbar-none {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+.scrollbar-none::-webkit-scrollbar { 
+  display: none; /* WebKit */
+}
+
+/* Comprehensive dark mode enforcement */
+.dark {
+  color-scheme: dark;
+}
+
+/* Background overrides */
+.dark .bg-white {
+  background-color: rgb(31 41 55) !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: rgb(31 41 55) !important;
+}
+
+.dark .bg-gray-100 {
+  background-color: rgb(55 65 81) !important;
+}
+
+.dark .bg-slate-50 {
+  background-color: rgb(15 23 42) !important;
+}
+
+.dark .bg-blue-50 {
+  background-color: rgb(15 23 42) !important;
+}
+
+.dark .bg-indigo-100 {
+  background-color: rgb(30 41 59) !important;
+}
+
+/* Text color overrides */
+.dark .text-gray-900 {
+  color: rgb(243 244 246) !important;
+}
+
+.dark .text-gray-800 {
+  color: rgb(243 244 246) !important;
+}
+
+.dark .text-gray-700 {
+  color: rgb(209 213 219) !important;
+}
+
+.dark .text-gray-600 {
+  color: rgb(156 163 175) !important;
+}
+
+.dark .text-gray-500 {
+  color: rgb(107 114 128) !important;
+}
+
+/* Border overrides */
+.dark .border-gray-200 {
+  border-color: rgb(55 65 81) !important;
+}
+
+.dark .border-gray-300 {
+  border-color: rgb(55 65 81) !important;
+}
+
+.dark .border-gray-200\/50 {
+  border-color: rgb(55 65 81 / 0.6) !important;
+}
+
+.dark .border-gray-700\/50 {
+  border-color: rgb(75 85 99 / 0.6) !important;
+}
+
+.dark [class*="border-gray-200"] {
+  border-color: rgb(55 65 81 / 0.6) !important;
+}
+
+.dark [class*="border-gray-300"] {
+  border-color: rgb(55 65 81 / 0.6) !important;
+}
+
+.dark [class*="border-gray-600"] {
+  border-color: rgb(75 85 99 / 0.8) !important;
+}
+
+.dark [class*="border-gray-700"] {
+  border-color: rgb(107 114 128 / 0.6) !important;
+}
+
+/* Background with transparency overrides */
+.dark [class*="bg-white/"] {
+  background-color: rgb(17 24 39 / 0.6) !important;
+}
+
+.dark [class*="bg-gray-50/"] {
+  background-color: rgb(17 24 39 / 0.6) !important;
+}
+
+.dark [class*="bg-white/70"] {
+  background-color: rgb(17 24 39 / 0.7) !important;
+}
+
+.dark [class*="bg-gray-900/70"] {
+  background-color: rgb(17 24 39 / 0.8) !important;
+}
+
+.dark [class*="bg-white/80"] {
+  background-color: rgb(31 41 55 / 0.9) !important;
+}
+
+.dark [class*="bg-gray-800/80"] {
+  background-color: rgb(31 41 55 / 0.9) !important;
+}
+
+/* Gradient background overrides */
+.dark .bg-gradient-to-br {
+  background: linear-gradient(to bottom right, rgb(17 24 39), rgb(31 41 55), rgb(15 23 42)) !important;
+}
+
+/* Additional comprehensive dark mode overrides */
+.dark [class*="from-slate-50"] {
+  background: linear-gradient(to bottom right, rgb(17 24 39), rgb(31 41 55), rgb(15 23 42)) !important;
+}
+
+.dark [class*="via-blue-50"] {
+  background: linear-gradient(to bottom right, rgb(17 24 39), rgb(31 41 55), rgb(15 23 42)) !important;
+}
+
+.dark [class*="to-indigo-100"] {
+  background: linear-gradient(to bottom right, rgb(17 24 39), rgb(31 41 55), rgb(15 23 42)) !important;
+}
+
+/* Force backdrop blur elements to use dark colors */
+.dark [class*="backdrop-blur"] {
+  background-color: rgb(17 24 39 / 0.8) !important;
+}
+
+/* Focus and hover states for dark mode */
+.dark input:focus,
+.dark textarea:focus {
+  border-color: rgb(59 130 246) !important;
+  box-shadow: 0 0 0 2px rgb(59 130 246 / 0.3) !important;
+}
+
+.dark button:hover {
+  background-color: rgb(55 65 81) !important;
+}
+
+.dark [class*="hover:border-blue"] {
+  border-color: rgb(96 165 250) !important;
+}
+
+.dark [class*="hover:border-blue-300"] {
+  border-color: rgb(147 197 253) !important;
+}
+
+.dark [class*="hover:border-blue-600"] {
+  border-color: rgb(37 99 235) !important;
+}
+
+/* Enhanced submit button styles */
+button[disabled] {
+  opacity: 0.6;
+  transform: none !important;
+}
+
+button[disabled]:hover {
+  transform: none !important;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1) !important;
+}
+
+/* Custom scrollbar styles for both themes */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.7);
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(75, 85, 99, 0.5);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(75, 85, 99, 0.7);
+}
+
+/* Animation for message appearance */
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-slide-in {
+  animation: messageSlideIn 0.3s ease-out;
+}
+
+/* Force all elements to respect dark mode */
+.dark * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}
+
+/* Enhanced dark mode visual consistency */
+.dark {
+  /* Better border color variables for consistency */
+  --border-color-light: rgb(55 65 81 / 0.5);
+  --border-color-medium: rgb(75 85 99 / 0.6);
+  --border-color-strong: rgb(107 114 128 / 0.8);
+}
+
+/* Apply consistent border colors */
+.dark .border,
+.dark [class*="border-"] {
+  border-color: var(--border-color-light) !important;
+}
+
+.dark [class*="rounded-"] {
+  border-color: var(--border-color-light) !important;
+}
+
+/* Specific component improvements */
+.dark .shadow-sm {
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.2) !important;
+}
+
+.dark .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -2px rgb(0 0 0 / 0.1) !important;
+}
+
+.dark .shadow-xl {
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.3), 0 10px 10px -5px rgb(0 0 0 / 0.1) !important;
+}
+
+/* Custom scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.7);
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(75, 85, 99, 0.5);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(75, 85, 99, 0.7);
+}
+
+/* Animation for message appearance */
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-appear {
+  animation: messageSlideIn 0.3s ease-out;
+}
+
+/* Loading dots animation */
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
 }
